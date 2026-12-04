@@ -208,7 +208,7 @@
           </div>
         </section>
         <div class="install" id="install" hidden>
-          <img class="install__icon" src="icons/icon-192.png" alt="" width="56" height="56">
+          <img class="install__icon" src="icons/cover-192.png" alt="" width="56" height="56">
           <div>
             <strong>${t('installTitle')}</strong>
             <p id="installMsg">${t('installBody')}</p>

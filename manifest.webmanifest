@@ -12,10 +12,10 @@
   "lang": "en",
   "categories": ["health", "lifestyle", "magazines"],
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+    { "src": "icons/cover-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/cover-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/cover-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/cover-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/cover-apple-touch-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
   ]
 }
