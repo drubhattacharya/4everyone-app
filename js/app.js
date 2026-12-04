@@ -42,7 +42,10 @@
       across: 'Across', down: 'Down', check: 'Check', revealWord: 'Reveal word', revealAll: 'Reveal all', clear: 'Clear',
       solved: 'Solved! Well done.', wrong: (n) => `${n} square${n === 1 ? '' : 's'} not right yet.`, incomplete: 'Keep going: some squares are still empty.',
       xwHelp: 'Tap a square or a clue, then type. Tap the same square again to switch between across and down.',
-      cellLabel: (n, d, i) => `${n} ${d}, letter ${i}`
+      cellLabel: (n, d, i) => `${n} ${d}, letter ${i}`,
+      installTitle: 'Get the app', installBody: 'Add 4Everyone to your home screen. It opens full screen, like any other app.',
+      installBtn: 'Install the app', installDone: 'Installed. Look for 4Everyone on your home screen.',
+      installIos: 'On iPhone or iPad: tap the Share button <span aria-hidden="true">(□↑)</span> in Safari, then <strong>Add to Home Screen</strong>, then <strong>Add</strong>.'
     },
     es: {
       skip: 'Ir al contenido', textSize: 'Texto más grande', close: 'Cerrar',
@@ -73,7 +76,10 @@
       across: 'Horizontal', down: 'Abajo', check: 'Comprobar', revealWord: 'Mostrar palabra', revealAll: 'Mostrar todo', clear: 'Borrar',
       solved: '¡Resuelto! Muy bien.', wrong: (n) => `${n} casilla${n === 1 ? '' : 's'} todavía no ${n === 1 ? 'es correcta' : 'son correctas'}.`, incomplete: 'Sigue así: aún quedan casillas vacías.',
       xwHelp: 'Toca una casilla o una pista y escribe. Vuelve a tocar la misma casilla para cambiar entre horizontal y abajo.',
-      cellLabel: (n, d, i) => `${n} ${d}, letra ${i}`
+      cellLabel: (n, d, i) => `${n} ${d}, letra ${i}`,
+      installTitle: 'Descarga la aplicación', installBody: 'Agrega 4Everyone a tu pantalla de inicio. Se abre en pantalla completa, como cualquier otra aplicación.',
+      installBtn: 'Instalar la aplicación', installDone: 'Instalada. Busca 4Everyone en tu pantalla de inicio.',
+      installIos: 'En iPhone o iPad: toca el botón Compartir <span aria-hidden="true">(□↑)</span> en Safari, luego <strong>Agregar a inicio</strong> y después <strong>Agregar</strong>.'
     }
   };
 
@@ -199,6 +205,14 @@
             <p class="hero__motto">${esc(L(issue.motto))}</p>
           </div>
         </section>
+        <div class="install" id="install" hidden>
+          <img class="install__icon" src="icons/icon-192.png" alt="" width="56" height="56">
+          <div>
+            <strong>${t('installTitle')}</strong>
+            <p id="installMsg">${t('installBody')}</p>
+            <div><button class="btn btn--primary" type="button" id="installBtn">${t('installBtn')}</button></div>
+          </div>
+        </div>
         ${continueCard()}
         <h2 class="toc__title">${t('inIssue')}</h2>
         <ul class="toc">${toc}</ul>
@@ -751,6 +765,7 @@
     main.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', () => shareCurrent(b)));
     main.querySelectorAll('[data-zoom]').forEach((b) => b.addEventListener('click', () => openZoom(b)));
     if (NATIVE) main.querySelectorAll('.offline').forEach((el) => { el.hidden = true; });
+    wireInstall();
     const xw = main.querySelector('[data-xw]');
     const xwBlock = xw && currentArticle?.blocks?.find((b) => b.t === 'crossword');
     if (xwBlock) wireCrossword(xw, xwBlock);
@@ -919,6 +934,29 @@
       if (!R.root.hidden) { closeRoutine(); return; }
       if (location.hash && location.hash !== '#/') history.back(); else App.exitApp();
     });
+  }
+
+  // ---------- Install as an app (home-screen icon, full screen) ----------
+  // Android/Chrome/Edge fire beforeinstallprompt; iOS has no install API, so show the Share > Add to Home Screen steps.
+  let installEvent = null;
+  const IOS_WEB = !NATIVE && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  const installed = () => NATIVE || navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; wireInstall(); });
+  window.addEventListener('appinstalled', () => { installEvent = null; const box = document.getElementById('install'); if (box) box.hidden = true; });
+  function wireInstall() {
+    const box = document.getElementById('install');
+    if (!box) return;
+    box.hidden = installed() || !(installEvent || IOS_WEB);
+    const btn = document.getElementById('installBtn');
+    btn.onclick = async () => {
+      const msg = document.getElementById('installMsg');
+      if (!installEvent) { msg.innerHTML = t('installIos'); btn.hidden = true; return; }
+      installEvent.prompt();
+      const { outcome } = await installEvent.userChoice;
+      installEvent = null;
+      if (outcome === 'accepted') { msg.textContent = t('installDone'); btn.hidden = true; }
+      else box.hidden = true;
+    };
   }
 
   // ---------- Boot ----------
