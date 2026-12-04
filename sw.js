@@ -1,5 +1,5 @@
 /* 4Everyone service worker: app shell precache + offline video playback with Range support. */
-const VERSION = 'v8';
+const VERSION = 'v11';
 const SHELL_CACHE = `4e-shell-${VERSION}`;
 const MEDIA_CACHE = '4e-media-v1'; // must match js/app.js; videos saved by the user live here
 
@@ -17,6 +17,8 @@ const SHELL = [
   'fonts/Barlow-500-latin.woff2',
   'fonts/Barlow-600-latin.woff2',
   'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/apple-touch-icon.png',
   'icons/favicon-64.png',
   'media/img/wordmark-dark.png',
   'media/img/wordmark-light.png',

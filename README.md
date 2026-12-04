@@ -9,6 +9,7 @@ Installable web app (PWA) for **4Everyone: Flavors, Fitness, Film, & Flow** / **
 | `index.html` | App shell (header, language switch, text-size toggle, movement-break player) |
 | `content/v1i1.json` | Issue index: section list, cover, disclaimers, plus the Fitness articles |
 | `content/sections/*.json` | One file per magazine section, English and Spanish (format in `content/SCHEMA.md`) |
+| `tools/make_icons.py` | Rebuilds the home-screen icons (a mini cover) from `media/img/cover-en.jpg` |
 | `tools/check_content.py` | Validates every section file and media path: `python tools/check_content.py` |
 | `js/app.js` | Router, page rendering, movement-break player, "save for offline" |
 | `css/app.css` | Styles (light and dark mode) |
