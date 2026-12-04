@@ -45,7 +45,8 @@
       cellLabel: (n, d, i) => `${n} ${d}, letter ${i}`,
       installTitle: 'Get the app', installBody: 'Add 4Everyone to your home screen. It opens full screen, like any other app.',
       installBtn: 'Install the app', installDone: 'Installed. Look for 4Everyone on your home screen.',
-      installIos: 'On iPhone or iPad: tap the Share button <span aria-hidden="true">(□↑)</span> in Safari, then <strong>Add to Home Screen</strong>, then <strong>Add</strong>.'
+      installIosTitle: 'Add it to your iPhone in 4 taps:',
+      installIos: ['Tap <strong>Share</strong> <span aria-hidden="true">(□↑)</span>. In newer iPhones, tap <strong>⋯</strong> at the bottom first, then <strong>Share</strong>.', 'Tap <strong>View More</strong> (or More options) if you don’t see the next step.', 'Tap <strong>Add to Home Screen</strong>.', 'Tap <strong>Add</strong>. 4Everyone appears on your home screen.']
     },
     es: {
       skip: 'Ir al contenido', textSize: 'Texto más grande', close: 'Cerrar',
@@ -79,7 +80,8 @@
       cellLabel: (n, d, i) => `${n} ${d}, letra ${i}`,
       installTitle: 'Descarga la aplicación', installBody: 'Agrega 4Everyone a tu pantalla de inicio. Se abre en pantalla completa, como cualquier otra aplicación.',
       installBtn: 'Instalar la aplicación', installDone: 'Instalada. Busca 4Everyone en tu pantalla de inicio.',
-      installIos: 'En iPhone o iPad: toca el botón Compartir <span aria-hidden="true">(□↑)</span> en Safari, luego <strong>Agregar a inicio</strong> y después <strong>Agregar</strong>.'
+      installIosTitle: 'Agrégala a tu iPhone en 4 toques:',
+      installIos: ['Toca <strong>Compartir</strong> <span aria-hidden="true">(□↑)</span>. En iPhones más nuevos, toca primero <strong>⋯</strong> abajo y luego <strong>Compartir</strong>.', 'Toca <strong>Ver más</strong> (o Más opciones) si no ves el siguiente paso.', 'Toca <strong>Agregar a inicio</strong>.', 'Toca <strong>Agregar</strong>. 4Everyone aparece en tu pantalla de inicio.']
     }
   };
 
@@ -948,9 +950,18 @@
     if (!box) return;
     box.hidden = installed() || !(installEvent || IOS_WEB);
     const btn = document.getElementById('installBtn');
+    const msg = document.getElementById('installMsg');
+    // iPhone/iPad have no install button a page can press, so show the steps right away.
+    if (IOS_WEB) {
+      btn.hidden = true;
+      if (!box.querySelector('.install__steps')) {
+        msg.textContent = t('installIosTitle');
+        msg.insertAdjacentHTML('afterend', `<ol class="install__steps">${t('installIos').map((x) => `<li>${x}</li>`).join('')}</ol>`);
+      }
+      return;
+    }
     btn.onclick = async () => {
-      const msg = document.getElementById('installMsg');
-      if (!installEvent) { msg.innerHTML = t('installIos'); btn.hidden = true; return; }
+      if (!installEvent) return;
       installEvent.prompt();
       const { outcome } = await installEvent.userChoice;
       installEvent = null;
